@@ -5,14 +5,7 @@ namespace GestiCoop.UI;
 
 public class CandidaturesViewModel : ViewModelBase
 {
-    public ObservableCollection<Candidature> Candidatures { get; }
-        = new ObservableCollection<Candidature>();
-
-    // Listes utilisées par le formulaire (choix de l'étudiant et de l'offre)
-    public ObservableCollection<Etudiant> Etudiants { get; }
-        = new ObservableCollection<Etudiant>();
-    public ObservableCollection<OffreStage> Offres { get; }
-        = new ObservableCollection<OffreStage>();
+    public ObservableCollection<Candidature> Candidatures => Donnees.Candidatures;
 
     private Candidature? _candidatureSelectionnee;
     public Candidature? CandidatureSelectionnee
@@ -22,46 +15,51 @@ public class CandidaturesViewModel : ViewModelBase
     }
 
     public ICommand AjouterCommand { get; }
+    public ICommand ModifierCommand { get; }
     public ICommand SupprimerCommand { get; }
 
     public CandidaturesViewModel()
     {
-        // Quelques étudiants et offres d'exemple
-        Etudiants.Add(new Etudiant { Nom = "Tremblay", Prenom = "Sophie", Programme = "Informatique" });
-        Etudiants.Add(new Etudiant { Nom = "Nguyen", Prenom = "Minh", Programme = "Informatique" });
-        Etudiants.Add(new Etudiant { Nom = "Dubois", Prenom = "Élodie", Programme = "Génie logiciel" });
-
-        Offres.Add(new OffreStage { Titre = "Développeur WPF", Secteur = "Informatique", Statut = "Ouvert" });
-        Offres.Add(new OffreStage { Titre = "Designer UX", Secteur = "Design", Statut = "Ouvert" });
-
-        // Quelques candidatures d'exemple
-        Candidatures.Add(new Candidature { Etudiant = Etudiants[0], Offre = Offres[0], Statut = "En attente" });
-        Candidatures.Add(new Candidature { Etudiant = Etudiants[1], Offre = Offres[1], Statut = "Acceptée" });
-
         AjouterCommand = new RelayCommand(
-            execute: _ => Ajouter());
+            execute: _ => Ajouter(),
+            canExecute: _ => Session.PeutPostuler);
+
+        // Seul le coordonnateur change le statut ou supprime
+        ModifierCommand = new RelayCommand(
+            execute: _ => Modifier(),
+            canExecute: _ => Session.EstCoordonnateur && CandidatureSelectionnee != null);
 
         SupprimerCommand = new RelayCommand(
             execute: _ => Supprimer(),
-            canExecute: _ => CandidatureSelectionnee != null);
+            canExecute: _ => Session.EstCoordonnateur && CandidatureSelectionnee != null);
     }
 
     private void Ajouter()
     {
-        var vm = new AjouterCandidatureVM(Etudiants, Offres);
-        var fenetre = new Views.AjouterCandidatureWindow();
-        fenetre.DataContext = vm;
-
-        if (fenetre.ShowDialog() == true && vm.Resultat != null)
+        var vm = new AjouterCandidatureVM();
+        if (Navigation.OuvrirFormulaire(new Views.AjouterCandidatureWindow(), vm) && vm.Resultat != null)
         {
             Candidatures.Add(vm.Resultat);
             CandidatureSelectionnee = vm.Resultat;
+            Donnees.Sauvegarder();
         }
+    }
+
+    private void Modifier()
+    {
+        var vm = new AjouterCandidatureVM(CandidatureSelectionnee);
+        if (Navigation.OuvrirFormulaire(new Views.AjouterCandidatureWindow(), vm))
+            Donnees.Sauvegarder();
     }
 
     private void Supprimer()
     {
-        if (CandidatureSelectionnee != null)
+        if (CandidatureSelectionnee == null) return;
+
+        if (Navigation.Confirmer("Supprimer cette candidature ?"))
+        {
             Candidatures.Remove(CandidatureSelectionnee);
+            Donnees.Sauvegarder();
+        }
     }
 }

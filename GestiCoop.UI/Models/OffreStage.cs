@@ -50,4 +50,12 @@ public class OffreStage : ViewModelBase
         get => _description;
         set => Set(ref _description, value);
     }
+
+    // L'entreprise qui propose le stage (peut être vide)
+    private Entreprise? _entreprise;
+    public Entreprise? Entreprise
+    {
+        get => _entreprise;
+        set => Set(ref _entreprise, value);
+    }
 }

@@ -7,6 +7,12 @@ namespace GestiCoop.UI;
 
 public class AjouterEtudiantVM : ViewModelBase
 {
+    // null = ajout, sinon l'étudiant à modifier
+    private readonly Etudiant? _aModifier;
+
+    public string TitreFenetre => _aModifier == null
+        ? "Ajouter un étudiant" : "Modifier un étudiant";
+
     private string _nom = string.Empty;
     public string Nom
     {
@@ -52,11 +58,22 @@ public class AjouterEtudiantVM : ViewModelBase
 
     public ICommand EnregistrerCommand { get; }
 
-    public AjouterEtudiantVM()
+    public AjouterEtudiantVM(Etudiant? aModifier = null)
     {
+        _aModifier = aModifier;
+
         EnregistrerCommand = new RelayCommand(
             execute: p => Enregistrer(p as Window),
             canExecute: _ => PeutEnregistrer());
+
+        if (aModifier == null) return;
+
+        // Modification : on remplit le formulaire avec les valeurs actuelles
+        Nom = aModifier.Nom;
+        Prenom = aModifier.Prenom;
+        Courriel = aModifier.Courriel;
+        Programme = aModifier.Programme;
+        Numero = aModifier.Numero;
     }
 
     private bool CourrielValide()
@@ -71,14 +88,14 @@ public class AjouterEtudiantVM : ViewModelBase
 
     private void Enregistrer(Window? fenetre)
     {
-        Resultat = new Etudiant
-        {
-            Nom = Nom.Trim(),
-            Prenom = Prenom.Trim(),
-            Courriel = Courriel.Trim(),
-            Programme = Programme ?? "",
-            Numero = Numero.Trim()
-        };
+        var e = _aModifier ?? new Etudiant();
+        e.Nom = Nom.Trim();
+        e.Prenom = Prenom.Trim();
+        e.Courriel = Courriel.Trim();
+        e.Programme = Programme ?? "";
+        e.Numero = Numero.Trim();
+
+        Resultat = e;
         if (fenetre != null)
             fenetre.DialogResult = true;
     }

@@ -1,8 +1,8 @@
 ﻿<Window x:Class="GestiCoop.UI.Views.AjouterEntrepriseWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Ajouter une entreprise — GestiCoop"
-        Width="500" Height="520"
+        Title="{Binding TitreFenetre, Mode=OneWay}"
+        Width="620" Height="610"
         FontFamily="Segoe UI" FontSize="13"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
 
@@ -29,32 +29,68 @@
 
         <!-- En-tête bleu -->
         <Border Grid.Row="0" Background="#1F4E79" Padding="20,14">
-            <TextBlock Text="Ajouter une entreprise" Foreground="White"
+            <TextBlock Text="{Binding TitreFenetre, Mode=OneWay}" Foreground="White"
                        FontSize="17" FontWeight="SemiBold"/>
         </Border>
 
         <!-- Formulaire -->
-        <StackPanel Grid.Row="1" Margin="20,6,20,16">
-            <TextBlock Text="NOM *" Style="{StaticResource Etiquette}"/>
-            <TextBox Style="{StaticResource Champ}"
-                     Text="{Binding Nom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Grid Grid.Row="1" Margin="20,6,20,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-            <TextBlock Text="SECTEUR *" Style="{StaticResource Etiquette}"/>
-            <TextBox Style="{StaticResource Champ}"
-                     Text="{Binding Secteur, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            <!-- Colonne de gauche : l'entreprise -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="NOM *" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding Nom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TextBlock Text="SITE WEB" Style="{StaticResource Etiquette}"/>
-            <TextBox Style="{StaticResource Champ}"
-                     Text="{Binding SiteWeb, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="SECTEUR *" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding Secteur, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TextBlock Text="PERSONNE-CONTACT" Style="{StaticResource Etiquette}"/>
-            <TextBox Style="{StaticResource Champ}"
-                     Text="{Binding ContactNom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="SITE WEB" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding SiteWeb, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <TextBlock Text="POSTES OFFERTS *" Style="{StaticResource Etiquette}"/>
-            <TextBox Style="{StaticResource Champ}" Width="100" HorizontalAlignment="Left"
-                     Text="{Binding PostesOfferts, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-        </StackPanel>
+                <TextBlock Text="ADRESSE" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding Adresse, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="POSTES OFFERTS *" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding PostesOfferts, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+
+            <!-- Colonne de droite : le contact, la date et le statut -->
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="PERSONNE-CONTACT" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding ContactNom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="TITRE DU CONTACT" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding ContactTitre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="COURRIEL DU CONTACT" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding ContactCourriel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="TÉLÉPHONE DU CONTACT" Style="{StaticResource Etiquette}"/>
+                <TextBox Style="{StaticResource Champ}"
+                         Text="{Binding ContactTelephone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="DATE LIMITE *" Style="{StaticResource Etiquette}"/>
+                <DatePicker SelectedDate="{Binding DateLimite, Mode=TwoWay}"/>
+
+                <TextBlock Text="STATUT" Style="{StaticResource Etiquette}"/>
+                <ComboBox Padding="8,6"
+                          ItemsSource="{Binding Statuts}"
+                          SelectedItem="{Binding Statut, Mode=TwoWay}"/>
+            </StackPanel>
+        </Grid>
 
         <!-- Boutons -->
         <Border Grid.Row="2" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="20,12">

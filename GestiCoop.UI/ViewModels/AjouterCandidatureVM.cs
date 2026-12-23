@@ -6,9 +6,16 @@ namespace GestiCoop.UI;
 
 public class AjouterCandidatureVM : ViewModelBase
 {
-    // Les listes de choix (reçues de la liste des candidatures)
-    public ObservableCollection<Etudiant> Etudiants { get; }
+    // null = ajout, sinon la candidature à modifier
+    private readonly Candidature? _aModifier;
+
+    public string TitreFenetre => _aModifier == null
+        ? "Ajouter une candidature" : "Modifier une candidature";
+
+    // Les listes de choix (données communes)
+    public ObservableCollection<Etudiant> Etudiants => Donnees.Etudiants;
     public ObservableCollection<OffreStage> Offres { get; }
+        = new ObservableCollection<OffreStage>();
 
     public ObservableCollection<string> Statuts { get; }
         = new ObservableCollection<string> { "En attente", "Acceptée", "Refusée" };
@@ -45,15 +52,28 @@ public class AjouterCandidatureVM : ViewModelBase
 
     public ICommand EnregistrerCommand { get; }
 
-    public AjouterCandidatureVM(ObservableCollection<Etudiant> etudiants,
-                                ObservableCollection<OffreStage> offres)
+    public AjouterCandidatureVM(Candidature? aModifier = null)
     {
-        Etudiants = etudiants;
-        Offres = offres;
+        _aModifier = aModifier;
+
+        // On propose les offres ouvertes, plus celle déjà choisie
+        foreach (var o in Donnees.Offres)
+        {
+            if (o.Statut == "Ouvert" || o == aModifier?.Offre)
+                Offres.Add(o);
+        }
 
         EnregistrerCommand = new RelayCommand(
             execute: p => Enregistrer(p as Window),
             canExecute: _ => PeutEnregistrer());
+
+        if (aModifier == null) return;
+
+        // Modification : on remplit le formulaire avec les valeurs actuelles
+        EtudiantChoisi = aModifier.Etudiant;
+        OffreChoisie = aModifier.Offre;
+        DateCandidature = aModifier.DateCandidature;
+        Statut = aModifier.Statut;
     }
 
     private bool PeutEnregistrer()
@@ -61,15 +81,28 @@ public class AjouterCandidatureVM : ViewModelBase
         && OffreChoisie != null
         && DateCandidature != null;
 
+    // Un étudiant ne peut pas postuler deux fois à la même offre
+    public bool ExisteDeja()
+        => Donnees.Candidatures.Any(c => c != _aModifier
+            && c.Etudiant == EtudiantChoisi
+            && c.Offre == OffreChoisie);
+
     private void Enregistrer(Window? fenetre)
     {
-        Resultat = new Candidature
+        if (ExisteDeja())
         {
-            Etudiant = EtudiantChoisi!,
-            Offre = OffreChoisie!,
-            DateCandidature = DateCandidature ?? DateTime.Today,
-            Statut = Statut
-        };
+            MessageBox.Show("Cet étudiant a déjà postulé à cette offre.",
+                "GestiCoop", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        var c = _aModifier ?? new Candidature();
+        c.Etudiant = EtudiantChoisi!;
+        c.Offre = OffreChoisie!;
+        c.DateCandidature = DateCandidature ?? DateTime.Today;
+        c.Statut = Statut;
+
+        Resultat = c;
         if (fenetre != null)
             fenetre.DialogResult = true;
     }

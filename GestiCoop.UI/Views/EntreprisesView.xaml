@@ -19,12 +19,14 @@
                 <TextBlock Text="NAVIGATION" Foreground="#B8C7DC" FontSize="10" Margin="0,22,0,0"/>
             </StackPanel>
             <ListBox Background="Transparent" BorderThickness="0"
-                     Foreground="White" SelectedIndex="1">
-                <ListBoxItem Content="📊  Tableau de bord" Padding="18,9"/>
-                <ListBoxItem Content="🏢  Entreprises" Padding="18,9"/>
-                <ListBoxItem Content="📋  Offres de stage" Padding="18,9"/>
-                <ListBoxItem Content="🎓  Étudiants" Padding="18,9"/>
-                <ListBoxItem Content="📝  Candidatures" Padding="18,9"/>
+                     Foreground="White" SelectedIndex="1"
+                     SelectionChanged="Menu_SelectionChanged">
+                <ListBoxItem Content="📊  Tableau de bord" Tag="Tableau" Padding="18,9"/>
+                <ListBoxItem Content="🏢  Entreprises" Tag="Entreprises" Padding="18,9"/>
+                <ListBoxItem Content="📋  Offres de stage" Tag="Offres" Padding="18,9"/>
+                <ListBoxItem Content="🎓  Étudiants" Tag="Etudiants" Padding="18,9"/>
+                <ListBoxItem Content="📝  Candidatures" Tag="Candidatures" Padding="18,9"/>
+                <ListBoxItem Content="📈  Rapports" Tag="Rapports" Padding="18,9"/>
             </ListBox>
         </DockPanel>
 
@@ -40,7 +42,8 @@
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <TextBox Width="220" Padding="8,5" Margin="0,0,10,0"
                                  VerticalContentAlignment="Center"
-                                 ToolTip="Rechercher une entreprise..."/>
+                                 ToolTip="Rechercher une entreprise..."
+                                 Text="{Binding Recherche, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <Button Content="➕ Ajouter"
                                 Style="{StaticResource BoutonPrimaire}"
                                 Command="{Binding AjouterCommand}"/>
@@ -60,12 +63,11 @@
                                    Text="{Binding Entreprises.Count, StringFormat={}{0} entreprises partenaires}"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Content="📊 Exporter" Padding="12,5" Margin="0,0,10,0"
-                                    Background="White" BorderBrush="#1F4E79" Foreground="#1F4E79"/>
-                            <ComboBox Width="160" SelectedIndex="0">
-                                <ComboBoxItem Content="Toutes (statuts)"/>
-                                <ComboBoxItem Content="Active"/>
-                                <ComboBoxItem Content="Archivée"/>
-                            </ComboBox>
+                                    Background="White" BorderBrush="#1F4E79" Foreground="#1F4E79"
+                                    Command="{Binding ExporterCommand}"/>
+                            <ComboBox Width="160"
+                                      ItemsSource="{Binding Statuts}"
+                                      SelectedItem="{Binding StatutFiltre, Mode=TwoWay}"/>
                         </StackPanel>
                     </Grid>
 
@@ -120,9 +122,13 @@
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
                                                 <Button Content="👁" Width="30" Margin="0,0,4,0"
-                                                        Background="White" ToolTip="Voir"/>
+                                                        Background="White" ToolTip="Voir"
+                                                        Command="{Binding DataContext.VoirCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"/>
                                                 <Button Content="✏" Width="30" Margin="0,0,4,0"
-                                                        Background="White" ToolTip="Modifier"/>
+                                                        Background="White" ToolTip="Modifier"
+                                                        Command="{Binding DataContext.ModifierCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"/>
                                                 <Button Content="🗑" Width="30"
                                                         Background="White" ToolTip="Supprimer"
                                                         Command="{Binding DataContext.SupprimerCommand, RelativeSource={RelativeSource AncestorType=Window}}"

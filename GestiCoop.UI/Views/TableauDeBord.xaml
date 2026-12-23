@@ -8,7 +8,6 @@
     <DockPanel>
 
         <!-- Menu de gauche -->
-        <!-- Menu de gauche -->
         <Border DockPanel.Dock="Left" Width="200" Background="#1F4E79">
             <DockPanel>
 
@@ -22,8 +21,11 @@
 
                 <!-- Bas : ton nom -->
                 <StackPanel DockPanel.Dock="Bottom" Margin="16">
-                    <TextBlock Text="Koceila Irid" Foreground="White" FontWeight="Bold"/>
-                    <TextBlock Text="Étudiant" Foreground="#B8C7DC" FontSize="11"/>
+                    <TextBlock Text="{Binding NomUtilisateur, Mode=OneWay}" TextWrapping="Wrap" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding RoleUtilisateur, Mode=OneWay}" Foreground="#B8C7DC" FontSize="11"/>
+                    <Button Content="Se déconnecter" Margin="0,10,0,0"
+                            Style="{StaticResource BoutonDanger}"
+                            Click="SeDeconnecter_Click"/>
                 </StackPanel>
 
                 <!-- Milieu : les boutons du menu -->
@@ -32,16 +34,19 @@
                             Style="{StaticResource BoutonPrimaire}"/>
                     <Button Content="Offres de stage" Margin="8,4"
                             Style="{StaticResource BoutonPrimaire}"
-                            Click="Offres_Click"/>
+                            Tag="Offres" Click="Menu_Click"/>
                     <Button Content="Étudiants" Margin="8,4"
                             Style="{StaticResource BoutonPrimaire}"
-                            Click="Etudiants_Click"/>
+                            Tag="Etudiants" Click="Menu_Click"/>
                     <Button Content="Entreprises" Margin="8,4"
-        Style="{StaticResource BoutonPrimaire}"
-        Click="Entreprises_Click"/>
+                            Style="{StaticResource BoutonPrimaire}"
+                            Tag="Entreprises" Click="Menu_Click"/>
                     <Button Content="Candidatures" Margin="8,4"
-        Style="{StaticResource BoutonPrimaire}"
-        Click="Candidatures_Click"/>
+                            Style="{StaticResource BoutonPrimaire}"
+                            Tag="Candidatures" Click="Menu_Click"/>
+                    <Button Content="Rapports" Margin="8,4"
+                            Style="{StaticResource BoutonPrimaire}"
+                            Tag="Rapports" Click="Menu_Click"/>
                 </StackPanel>
 
             </DockPanel>
@@ -61,28 +66,36 @@
             </Border>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20">
-                <Border Width="180" Height="90" Background="White" CornerRadius="6"
-                        BorderBrush="#1F4E79" BorderThickness="2" Margin="0,0,16,0">
+                <Border Width="170" Height="90" Background="White" CornerRadius="6"
+                        BorderBrush="#1F4E79" BorderThickness="2" Margin="0,0,12,0">
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="248" FontSize="26" FontWeight="Bold"
+                        <TextBlock Text="{Binding NombreEtudiants, Mode=OneWay}" FontSize="26" FontWeight="Bold"
                                    Foreground="#1F4E79" HorizontalAlignment="Center"/>
                         <TextBlock Text="Étudiants" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Border>
-                <Border Width="180" Height="90" Background="White" CornerRadius="6"
-                        BorderBrush="#00A651" BorderThickness="2" Margin="0,0,16,0">
+                <Border Width="170" Height="90" Background="White" CornerRadius="6"
+                        BorderBrush="#00A651" BorderThickness="2" Margin="0,0,12,0">
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="87" FontSize="26" FontWeight="Bold"
+                        <TextBlock Text="{Binding NombreOffres, Mode=OneWay}" FontSize="26" FontWeight="Bold"
                                    Foreground="#00A651" HorizontalAlignment="Center"/>
                         <TextBlock Text="Offres" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Border>
-                <Border Width="180" Height="90" Background="White" CornerRadius="6"
-                        BorderBrush="#E8543F" BorderThickness="2">
+                <Border Width="170" Height="90" Background="White" CornerRadius="6"
+                        BorderBrush="#E8543F" BorderThickness="2" Margin="0,0,12,0">
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="34" FontSize="26" FontWeight="Bold"
+                        <TextBlock Text="{Binding NombreEntreprises, Mode=OneWay}" FontSize="26" FontWeight="Bold"
                                    Foreground="#E8543F" HorizontalAlignment="Center"/>
                         <TextBlock Text="Entreprises" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                <Border Width="170" Height="90" Background="White" CornerRadius="6"
+                        BorderBrush="#7A5BB5" BorderThickness="2">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding NombreCandidatures, Mode=OneWay}" FontSize="26" FontWeight="Bold"
+                                   Foreground="#7A5BB5" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Candidatures" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

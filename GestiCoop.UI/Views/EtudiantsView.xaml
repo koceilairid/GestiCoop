@@ -24,16 +24,18 @@
                     <TextBlock Text="PRINCIPAL" Foreground="#B8C7DC" FontSize="10" Margin="0,20,0,0"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="16">
-                    <TextBlock Text="koceila.IRID" Foreground="White" FontWeight="Bold"/>
-                    <TextBlock Text="Etudiant" Foreground="#B8C7DC" FontSize="11"/>
+                    <TextBlock Text="{Binding NomUtilisateur, Mode=OneWay}" Foreground="White" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding RoleUtilisateur, Mode=OneWay}" Foreground="#B8C7DC" FontSize="11"/>
                 </StackPanel>
                 <ListBox Background="Transparent" BorderThickness="0"
-                         Foreground="White" SelectedIndex="2">
-                    <ListBoxItem Content="Tableau de bord" Padding="16,8"/>
-                    <ListBoxItem Content="Offres de stage" Padding="16,8"/>
-                    <ListBoxItem Content="Étudiants" Padding="16,8"/>
-                    <ListBoxItem Content="Candidatures" Padding="16,8"/>
-                    <ListBoxItem Content="Entreprises" Padding="16,8"/>
+                         Foreground="White" SelectedIndex="2"
+                         SelectionChanged="Menu_SelectionChanged">
+                    <ListBoxItem Content="Tableau de bord" Tag="Tableau" Padding="16,8"/>
+                    <ListBoxItem Content="Offres de stage" Tag="Offres" Padding="16,8"/>
+                    <ListBoxItem Content="Étudiants" Tag="Etudiants" Padding="16,8"/>
+                    <ListBoxItem Content="Candidatures" Tag="Candidatures" Padding="16,8"/>
+                    <ListBoxItem Content="Entreprises" Tag="Entreprises" Padding="16,8"/>
+                    <ListBoxItem Content="Rapports" Tag="Rapports" Padding="16,8"/>
                 </ListBox>
             </DockPanel>
 
@@ -123,11 +125,9 @@
 
         <!-- Barre d'état -->
         <StatusBar Grid.Row="1">
-            <TextBlock Text="● Connecté : K. Aladji" Foreground="Green"/>
+            <TextBlock Text="{Binding NomUtilisateur, Mode=OneWay, StringFormat=● Connecté : {0}}" Foreground="Green"/>
             <Separator/>
             <TextBlock Text="{Binding NombreTotal, StringFormat={}{0} étudiants chargés}"/>
-            <Separator/>
-            <TextBlock Text="EtudiantsViewModel · ObservableCollection"/>
         </StatusBar>
     </Grid>
 </Window>

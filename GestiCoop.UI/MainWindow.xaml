@@ -27,11 +27,14 @@
 
             <!-- Menu -->
             <ListBox Grid.Column="0" Background="#DCE6F1"
-                     BorderThickness="0" SelectedIndex="0" Padding="0,8">
-                <ListBoxItem Content="Offres" Padding="12,8"/>
-                <ListBoxItem Content="Entreprises" Padding="12,8"/>
-                <ListBoxItem Content="Étudiants" Padding="12,8"/>
-                <ListBoxItem Content="Rapports" Padding="12,8"/>
+                     BorderThickness="0" SelectedIndex="1" Padding="0,8"
+                     SelectionChanged="Menu_SelectionChanged">
+                <ListBoxItem Content="Tableau de bord" Tag="Tableau" Padding="12,8"/>
+                <ListBoxItem Content="Offres" Tag="Offres" Padding="12,8"/>
+                <ListBoxItem Content="Entreprises" Tag="Entreprises" Padding="12,8"/>
+                <ListBoxItem Content="Étudiants" Tag="Etudiants" Padding="12,8"/>
+                <ListBoxItem Content="Candidatures" Tag="Candidatures" Padding="12,8"/>
+                <ListBoxItem Content="Rapports" Tag="Rapports" Padding="12,8"/>
             </ListBox>
 
             <!-- Liste des offres + boutons -->
@@ -41,6 +44,9 @@
                     <Button Content="+ Ajouter" Margin="0,0,8,0"
                             Style="{StaticResource BoutonPrimaire}"
                             Command="{Binding AjouterCommand}"/>
+                    <Button Content="Modifier" Margin="0,0,8,0"
+                            Style="{StaticResource BoutonPrimaire}"
+                            Command="{Binding ModifierCommand}"/>
                     <Button Content="Supprimer"
                             Style="{StaticResource BoutonDanger}"
                             Command="{Binding SupprimerCommand}"/>
@@ -50,11 +56,13 @@
                           SelectedItem="{Binding OffreSelectionnee, Mode=TwoWay}">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="Titre" Width="180"
+                            <GridViewColumn Header="Titre" Width="150"
                                             DisplayMemberBinding="{Binding Titre}"/>
-                            <GridViewColumn Header="Secteur" Width="120"
+                            <GridViewColumn Header="Secteur" Width="100"
                                             DisplayMemberBinding="{Binding Secteur}"/>
-                            <GridViewColumn Header="Statut" Width="90"
+                            <GridViewColumn Header="Entreprise" Width="130"
+                                            DisplayMemberBinding="{Binding Entreprise.Nom}"/>
+                            <GridViewColumn Header="Statut" Width="80"
                                             DisplayMemberBinding="{Binding Statut}"/>
                         </GridView>
                     </ListView.View>
@@ -63,7 +71,8 @@
 
             <!-- Détail de l'offre sélectionnée -->
             <Border Grid.Column="2" Background="#F3F6FA"
-                    BorderBrush="#DCE6F1" BorderThickness="1,0,0,0">
+                    BorderBrush="#DCE6F1" BorderThickness="1,0,0,0"
+                    IsEnabled="{Binding PeutModifier}">
                 <StackPanel Margin="16"
                             DataContext="{Binding OffreSelectionnee}">
                     <TextBlock Text="Détail de l'offre" FontSize="16"
@@ -78,8 +87,18 @@
                              Margin="0,2,0,10"/>
 
                     <TextBlock Text="Statut :" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Statut, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Margin="0,2,0,10"/>
+                    <ComboBox Margin="0,2,0,10"
+                              ItemsSource="{Binding DataContext.Statuts, RelativeSource={RelativeSource AncestorType=Window}}"
+                              SelectedItem="{Binding Statut, Mode=TwoWay}"/>
+
+                    <TextBlock Text="Date limite :" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding DateLimite, StringFormat=yyyy-MM-dd}" Margin="0,2,0,10"/>
+
+                    <TextBlock Text="Durée :" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding DureeSemaines, StringFormat={}{0} semaines}" Margin="0,2,0,10"/>
+
+                    <TextBlock Text="Description :" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,2,0,10"/>
                 </StackPanel>
             </Border>
         </Grid>

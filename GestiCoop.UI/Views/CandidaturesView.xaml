@@ -17,6 +17,9 @@
                     <Button Content="➕ Ajouter" Margin="0,0,8,0"
                             Style="{StaticResource BoutonPrimaire}"
                             Command="{Binding AjouterCommand}"/>
+                    <Button Content="Modifier" Margin="0,0,8,0"
+                            Style="{StaticResource BoutonPrimaire}"
+                            Command="{Binding ModifierCommand}"/>
                     <Button Content="Supprimer"
                             Style="{StaticResource BoutonDanger}"
                             Command="{Binding SupprimerCommand}"/>

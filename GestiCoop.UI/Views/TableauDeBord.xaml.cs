@@ -4,50 +4,32 @@ namespace GestiCoop.UI.Views;
 
 public partial class TableauDeBord : Window
 {
+    private readonly TableauDeBordViewModel _vm = new TableauDeBordViewModel();
+
     public TableauDeBord()
     {
         InitializeComponent();
+        DataContext = _vm;
     }
 
-    // ouvre la liste des offres de stage (TP4)
-    private void Offres_Click(object sender, RoutedEventArgs e)
+    // ouvre l'écran indiqué dans le Tag du bouton cliqué
+    private void Menu_Click(object sender, RoutedEventArgs e)
     {
-        var fenetre = new MainWindow
+        if (sender is FrameworkElement bouton && bouton.Tag is string ecran)
         {
-            Owner = this
-        };
-
-        fenetre.ShowDialog();
+            Navigation.Ouvrir(ecran, this);
+            _vm.Actualiser();
+        }
     }
 
-    // ouvre la liste des étudiants (examen blanc)
-    private void Etudiants_Click(object sender, RoutedEventArgs e)
+    // retourne à l'écran de connexion
+    private void SeDeconnecter_Click(object sender, RoutedEventArgs e)
     {
-        var fenetre = new EtudiantsView
-        {
-            Owner = this
-        };
+        Session.Deconnecter();
 
-        fenetre.ShowDialog();
-    }
-    // ouvre la liste des entreprises
-    private void Entreprises_Click(object sender, RoutedEventArgs e)
-    {
-        var fenetre = new EntreprisesView
-        {
-            Owner = this
-        };
-
-        fenetre.ShowDialog();
-    }
-    // ouvre la liste des candidatures
-    private void Candidatures_Click(object sender, RoutedEventArgs e)
-    {
-        var fenetre = new CandidaturesView
-        {
-            Owner = this
-        };
-
-        fenetre.ShowDialog();
+        var login = new Login();
+        Application.Current.MainWindow = login;
+        login.Show();
+        Close();
     }
 }

@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GestiCoop.UI.Views"
         mc:Ignorable="d"
-        Title="Login" Height="450" Width="800">
+        Title="GestiCoop — Connexion" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
@@ -35,7 +36,7 @@
                             HorizontalAlignment="Center"
                             Margin="0,50,0,0">
                     <StackPanel Margin="0,0,30,0">
-                        <TextBlock Text="248"
+                        <TextBlock Text="{Binding NombreEtudiants, Mode=OneWay}"
                                    FontSize="28"
                                    Foreground="White"
                                    HorizontalAlignment="Center" />
@@ -44,7 +45,7 @@
                                    HorizontalAlignment="Center" />
                     </StackPanel>
                     <StackPanel Margin="0,0,30,0">
-                        <TextBlock Text="87"
+                        <TextBlock Text="{Binding NombreOffres, Mode=OneWay}"
                                    FontSize="28"
                                    Foreground="White"
                                    HorizontalAlignment="Center" />
@@ -53,7 +54,7 @@
                                    HorizontalAlignment="Center" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Text="34"
+                        <TextBlock Text="{Binding NombreEntreprises, Mode=OneWay}"
                                    FontSize="28"
                                    Foreground="White"
                                    HorizontalAlignment="Center" />
@@ -76,22 +77,26 @@
                        Margin="0,0,0,15" />
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                <RadioButton Content="Etudiant" GroupName="Role"
+                <RadioButton Content="Étudiant" x:Name="RoleEtudiant" GroupName="Role"
                              IsChecked="True" Margin="0,0,15,0" />
-                <RadioButton Content="Entreprise" GroupName="Role"
+                <RadioButton Content="Entreprise" x:Name="RoleEntreprise" GroupName="Role"
                              Margin="0,0,15,0" />
-                <RadioButton Content="Coordonateur" GroupName="Role" />
+                <RadioButton Content="Coordonnateur" x:Name="RoleCoordonnateur" GroupName="Role" />
             </StackPanel>
 
             <TextBlock Text="Matricule" FontWeight="Bold" Margin="0,0,0,5" />
-            <TextBox Margin="0,0,0,15" />
+            <TextBox x:Name="ChampMatricule" Margin="0,0,0,15" />
 
             <TextBlock Text="Mot de passe" FontWeight="Bold" Margin="0,0,0,5" />
-            <PasswordBox Margin="0,0,0,20" />
+            <PasswordBox x:Name="ChampMotDePasse" Margin="0,0,0,10" />
+
+            <!-- Vide au départ, rempli si la connexion échoue -->
+            <TextBlock x:Name="MessageErreur" Foreground="#E8543F"
+                       TextWrapping="Wrap" Margin="0,0,0,10" />
 
             <Button Content="Se Connecter" IsDefault="True" Margin="0,0,0,10"
-        Click="SeConnecter_Click" />
-            <Button Content="Connexion SSO La Cite" />
+                    Click="SeConnecter_Click" />
+            <Button Content="Connexion SSO La Cité (non disponible)" IsEnabled="False" />
         </StackPanel>
     </Grid>
 </Window>
